@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBS Census 2023 | {% block title %}Home{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="pk-flag">🇵🇰</div>
+        <div>
+            <span class="sidebar-title">PBS<span class="accent">2023</span></span>
+            <span class="sidebar-sub">Pakistan Census</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/" class="{{ 'active' if request.path == '/' else '' }}">
+            <i class="fas fa-gauge-high"></i><span>Dashboard</span></a></li>
+        <li><a href="/analytics" class="{{ 'active' if request.path == '/analytics' else '' }}">
+            <i class="fas fa-chart-bar"></i><span>Analytics</span></a></li>
+        <li><a href="/tables" class="{{ 'active' if request.path == '/tables' else '' }}">
+            <i class="fas fa-table"></i><span>Data Tables</span></a></li>
+        <li><a href="/query" class="{{ 'active' if request.path == '/query' else '' }}">
+            <i class="fas fa-terminal"></i><span>SQL Editor</span></a></li>
+        <li><a href="/reports" class="{{ 'active' if request.path == '/reports' else '' }}">
+            <i class="fas fa-file-pdf"></i><span>Reports</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+        <p>Govt. of Pakistan</p>
+        <p class="version">Advanced DB Project</p>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main-content">
+    <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+        <div class="topbar-right">
+            <!-- ✅ THEME TOGGLE BUTTON -->
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <span class="status-dot"></span>
+            <span>PBS Online</span>
+        </div>
+    </header>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+    // Apply saved theme on page load
+    (function() {
+        const saved = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.className = saved === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+    })();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

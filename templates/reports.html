@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}<i class="fas fa-file-pdf"></i> Census Reports{% endblock %}
+
+{% block content %}
+
+<div class="section-header">
+    <div>
+        <h2 class="section-title">📄 Generate Census Reports</h2>
+        <p class="section-desc">
+            Click any report card to generate detailed analysis. After generation,
+            download as <strong>Full PDF</strong> (all columns) or
+            <strong>Summary PDF</strong> (key columns only).
+        </p>
+    </div>
+</div>
+
+<div class="reports-grid">
+    <div class="report-card" onclick="genReport('population')">
+        <div class="rep-icon c1"><i class="fas fa-users"></i></div>
+        <h3>Population Report</h3>
+        <p>Gender, ethnicity, religion, age groups breakdown</p>
+        <span class="btn-neon btn-sm">Generate Report</span>
+    </div>
+    <div class="report-card" onclick="genReport('province')">
+        <div class="rep-icon c2"><i class="fas fa-map"></i></div>
+        <h3>Provincial Report</h3>
+        <p>All 7 provinces with real PBS 2023 data</p>
+        <span class="btn-neon btn-sm">Generate Report</span>
+    </div>
+    <div class="report-card" onclick="genReport('education')">
+        <div class="rep-icon c3"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Education Report</h3>
+        <p>Literacy rates, education levels, institutions</p>
+        <span class="btn-neon btn-sm">Generate Report</span>
+    </div>
+    <div class="report-card" onclick="genReport('employment')">
+        <div class="rep-icon c4"><i class="fas fa-briefcase"></i></div>
+        <h3>Employment Report</h3>
+        <p>Jobs, income, overseas workers, child labor</p>
+        <span class="btn-neon btn-sm">Generate Report</span>
+    </div>
+    <div class="report-card" onclick="genReport('health')">
+        <div class="rep-icon c5"><i class="fas fa-heartbeat"></i></div>
+        <h3>Health Report</h3>
+        <p>Sehat Card, diseases, vaccination, maternal health</p>
+        <span class="btn-neon btn-sm">Generate Report</span>
+    </div>
+    <div class="report-card" onclick="genReport('household')">
+        <div class="rep-icon c6"><i class="fas fa-home"></i></div>
+        <h3>Household Report</h3>
+        <p>Income, amenities, BISP/Ehsaas coverage</p>
+        <span class="btn-neon btn-sm">Generate Report</span>
+    </div>
+</div>
+
+<div id="reportLoading" class="loader" style="display:none;">
+    <div class="spinner"></div><p>Generating report…</p>
+</div>
+
+<!-- DUAL EXPORT BAR -->
+<div class="export-bar" id="reportActions" style="display:none;">
+    <div style="flex:1;">
+        <h4 id="reportTitle" style="font-size:15px; color:var(--text);"></h4>
+    </div>
+    <div class="export-group">
+        <label class="export-label">📄 PDF:</label>
+        <button class="btn-pdf btn-sm" onclick="exportReportFullPDF()">
+            <i class="fas fa-file-pdf"></i> Full
+        </button>
+        <button class="btn-pdf-summary btn-sm" onclick="exportReportSummaryPDF()">
+            <i class="fas fa-star"></i> Summary
+        </button>
+    </div>
+    <div class="export-group">
+        <label class="export-label">📊 CSV:</label>
+        <button class="btn-csv btn-sm" onclick="exportReportFullCSV()">
+            <i class="fas fa-file-csv"></i> Full
+        </button>
+        <button class="btn-csv-summary btn-sm" onclick="exportReportSummaryCSV()">
+            <i class="fas fa-star"></i> Summary
+        </button>
+    </div>
+</div>
+
+<div class="table-container" id="reportOutput">
+    <div class="empty-state">
+        <i class="fas fa-file-pdf"></i>
+        <h3>No Report Generated</h3>
+        <p>Click any report card above to generate it</p>
+    </div>
+</div>
+
+{% endblock %}

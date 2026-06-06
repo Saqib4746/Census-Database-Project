@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block page_title %}<i class="fas fa-chart-bar"></i> Analytics{% endblock %}
+
+{% block content %}
+
+<div class="section-header">
+    <div>
+        <h2 class="section-title">📊 Pakistan Census 2023 Analytics</h2>
+        <p class="section-desc">
+            Visual analysis of Pakistan's demographic, economic, and health indicators.
+            Use the export buttons below to download the analytics data.
+        </p>
+    </div>
+    <div class="header-actions">
+        <button class="btn-neon" onclick="loadAnalyticsCharts()">
+            <i class="fas fa-rotate-right"></i> Refresh Charts
+        </button>
+    </div>
+</div>
+
+<!-- ANALYTICS EXPORT BAR -->
+<div class="export-bar">
+    <div style="flex:1; color:var(--text-sec); font-size:13px;">
+        <i class="fas fa-info-circle" style="color:var(--accent);"></i>
+        <strong>Province Statistics Export</strong> — Export all province-wise data
+    </div>
+    <div class="export-group">
+        <label class="export-label">📄 PDF:</label>
+        <button class="btn-pdf btn-sm" onclick="exportAnalyticsFullPDF()">
+            <i class="fas fa-file-pdf"></i> Full
+        </button>
+        <button class="btn-pdf-summary btn-sm" onclick="exportAnalyticsSummaryPDF()">
+            <i class="fas fa-star"></i> Summary
+        </button>
+    </div>
+    <div class="export-group">
+        <label class="export-label">📊 CSV:</label>
+        <button class="btn-csv btn-sm" onclick="exportAnalyticsFullCSV()">
+            <i class="fas fa-file-csv"></i> Full
+        </button>
+        <button class="btn-csv-summary btn-sm" onclick="exportAnalyticsSummaryCSV()">
+            <i class="fas fa-star"></i> Summary
+        </button>
+    </div>
+</div>
+
+<!-- ROW 1 -->
+<div class="chart-grid-2">
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3><i class="fas fa-map"></i> Population by Province</h3>
+            <p class="chart-desc">Punjab dominates with 127.7M (52.9%). KPK saw
+            highest growth at 4.99%. Balochistan has lowest density.</p>
+        </div>
+        <canvas id="provinceChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3><i class="fas fa-money-bill-wave"></i> Income Distribution</h3>
+            <p class="chart-desc">40% of Pakistani households earn below
+            PKR 30,000/month. Only 1% earn above PKR 500,000.</p>
+        </div>
+        <canvas id="incomeChart"></canvas>
+    </div>
+</div>
+
+<!-- ROW 2 -->
+<div class="chart-grid-3">
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3><i class="fas fa-city"></i> Urban vs Rural</h3>
+            <p class="chart-desc">61.2% rural. Urbanization growing at 3%/year.</p>
+        </div>
+        <canvas id="urbanRuralChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3><i class="fas fa-heartbeat"></i> Chronic Diseases</h3>
+            <p class="chart-desc">Hepatitis B/C affects 12M+ Pakistanis.
+            Diabetes prevalence ~26.7% in adults.</p>
+        </div>
+        <canvas id="healthChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3><i class="fas fa-syringe"></i> COVID-19 Vaccination</h3>
+            <p class="chart-desc">Pakistan achieved 65% vaccination coverage.
+            Sinopharm and Sinovac were most used.</p>
+        </div>
+        <canvas id="vaccinationChart"></canvas>
+    </div>
+</div>
+
+<!-- ROW 3 -->
+<div class="chart-grid-2">
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3><i class="fas fa-building"></i> District Types</h3>
+            <p class="chart-desc">167 districts classified as Metropolitan,
+            Urban, Semi-Urban, or Rural.</p>
+        </div>
+        <canvas id="districtTypeChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <div class="chart-header">
+            <h3><i class="fas fa-users"></i> Age Distribution</h3>
+            <p class="chart-desc">30% under 14 years. Median age: 22.8 years —
+            one of youngest globally.</p>
+        </div>
+        <canvas id="ageChart"></canvas>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', loadAnalyticsCharts);
+</script>
+{% endblock %}

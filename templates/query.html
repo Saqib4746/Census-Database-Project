@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}SQL Editor{% endblock %}
+{% block page_title %}<i class="fas fa-terminal"></i> SQL Query Editor{% endblock %}
+
+{% block content %}
+
+<div class="section-header">
+    <div>
+        <h2 class="section-title">⌨️ Interactive SQL Query Editor</h2>
+        <p class="section-desc">
+            Write and execute SQL queries directly against the Pakistan Census 2023 database.
+            Use the preset queries below for quick analysis. Results can be exported as PDF or CSV.
+            <strong>Dangerous queries (DROP, ALTER, etc.) are blocked for safety.</strong>
+        </p>
+    </div>
+</div>
+
+<!-- EDITOR -->
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-code"></i> SQL Editor</h3>
+        <div class="card-actions">
+            <button class="btn-neon" onclick="runQuery()"><i class="fas fa-play"></i> Execute</button>
+            <button class="btn-outline" onclick="clearQuery()"><i class="fas fa-eraser"></i> Clear</button>
+            <button class="btn-outline" onclick="formatQuery()"><i class="fas fa-align-left"></i> Format</button>
+        </div>
+    </div>
+    <div class="editor-wrap">
+        <div class="line-nums" id="lineNums">1</div>
+        <textarea id="queryInput" class="sql-editor"
+            placeholder="-- Pakistan Census 2023 SQL Editor
+-- Try: SELECT * FROM Provinces ORDER BY population_2023 DESC;
+-- Try: SELECT religion, COUNT(*) FROM Individuals GROUP BY religion;"
+            oninput="updateLineNums()" onscroll="syncScroll()" onkeydown="handleTab(event)"></textarea>
+    </div>
+</div>
+
+<!-- PRESETS -->
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-bookmark"></i> Quick Analysis Queries</h3>
+        <p style="font-size:12px;color:var(--text-sec);">Click any button to load a pre-written query</p>
+    </div>
+    <div class="chip-wrap">
+        <button class="chip" onclick="loadPreset(1)"><i class="fas fa-map"></i> Province Data</button>
+        <button class="chip" onclick="loadPreset(2)"><i class="fas fa-venus-mars"></i> Gender Stats</button>
+        <button class="chip" onclick="loadPreset(3)"><i class="fas fa-mosque"></i> Religion</button>
+        <button class="chip" onclick="loadPreset(4)"><i class="fas fa-globe-asia"></i> Ethnic Groups</button>
+        <button class="chip" onclick="loadPreset(5)"><i class="fas fa-language"></i> Languages</button>
+        <button class="chip" onclick="loadPreset(6)"><i class="fas fa-graduation-cap"></i> Education</button>
+        <button class="chip" onclick="loadPreset(7)"><i class="fas fa-briefcase"></i> Employment</button>
+        <button class="chip" onclick="loadPreset(8)"><i class="fas fa-heartbeat"></i> Health</button>
+        <button class="chip" onclick="loadPreset(9)"><i class="fas fa-home"></i> Housing</button>
+        <button class="chip" onclick="loadPreset(10)"><i class="fas fa-syringe"></i> Vaccines</button>
+        <button class="chip" onclick="loadPreset(11)"><i class="fas fa-city"></i> Districts</button>
+        <button class="chip" onclick="loadPreset(12)"><i class="fas fa-hand-holding-usd"></i> BISP/Ehsaas</button>
+    </div>
+</div>
+
+<div id="queryLoading" class="loader" style="display:none;">
+    <div class="spinner"></div><p>Executing query…</p>
+</div>
+
+<div class="card" id="queryResults">
+    <div class="empty-state">
+        <i class="fas fa-terminal"></i>
+        <h3>Ready to Execute</h3>
+        <p>Write a query above or select a preset, then click Execute</p>
+    </div>
+</div>
+
+{% endblock %}

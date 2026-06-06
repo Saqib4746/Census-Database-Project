@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Data Tables{% endblock %}
+{% block page_title %}<i class="fas fa-table"></i> Data Tables{% endblock %}
+
+{% block content %}
+
+<div class="section-header">
+    <div>
+        <h2 class="section-title">📋 Browse Census Data Tables</h2>
+        <p class="section-desc">
+            Select any table from the dropdown. Use the <strong>search box</strong> to find
+            specific records, <strong>column filters</strong> to narrow results, and click
+            <strong>column headers</strong> to sort. Export as Full or Summary PDF/CSV.
+        </p>
+    </div>
+</div>
+
+<!-- TABLE SELECTOR -->
+<div class="controls-bar">
+    <div class="controls-left">
+        <label><i class="fas fa-database"></i> Table:</label>
+        <select id="tableSelect" class="select-box" onchange="resetAndLoad()">
+            <option value="">-- Select a table --</option>
+            <option value="Provinces">Provinces (Real PBS Data)</option>
+            <option value="Divisions">Divisions</option>
+            <option value="Districts">Districts</option>
+            <option value="Census_Zones">Census Zones / Tehsils</option>
+            <option value="Households">Households</option>
+            <option value="Individuals">Individuals</option>
+            <option value="Education_Records">Education Records</option>
+            <option value="Employment_Records">Employment Records</option>
+            <option value="Health_Records">Health Records</option>
+            <option value="Census_Enumerators">Census Enumerators</option>
+            <option value="Audit_Log">Audit Log</option>
+        </select>
+    </div>
+    <div class="controls-right">
+        <span id="tableInfo" class="info-badge"></span>
+    </div>
+</div>
+
+<!-- SEARCH & FILTER BAR -->
+<div class="filter-bar" id="filterBar" style="display:none;">
+    <div class="filter-section">
+        <label><i class="fas fa-search"></i> Global Search:</label>
+        <input type="text" id="globalSearch" class="filter-input"
+               placeholder="Search across all text columns…"
+               onkeydown="if(event.key==='Enter') applyFilters()">
+        <button class="btn-primary btn-sm" onclick="applyFilters()">
+            <i class="fas fa-search"></i> Search
+        </button>
+    </div>
+
+    <div class="filter-section">
+        <label><i class="fas fa-filter"></i> Column Filter:</label>
+        <select id="filterColumn" class="filter-select" onchange="loadFilterValues()">
+            <option value="">-- Select column --</option>
+        </select>
+        <select id="filterValue" class="filter-select" style="display:none;">
+            <option value="">-- Select value --</option>
+        </select>
+        <input type="text" id="filterValueText" class="filter-input"
+               placeholder="Filter value…" style="display:none;"
+               onkeydown="if(event.key==='Enter') applyFilters()">
+        <button class="btn-primary btn-sm" onclick="applyFilters()">
+            <i class="fas fa-filter"></i> Apply
+        </button>
+        <button class="btn-outline btn-sm" onclick="clearFilters()">
+            <i class="fas fa-times"></i> Clear
+        </button>
+    </div>
+</div>
+
+<!-- ACTIVE FILTERS -->
+<div class="active-filters" id="activeFilters" style="display:none;">
+    <span class="filter-label">Active Filters:</span>
+    <div id="filterTags"></div>
+    <button class="btn-outline btn-sm" onclick="clearFilters()">
+        <i class="fas fa-times-circle"></i> Clear All
+    </button>
+</div>
+
+<!-- EXPORT BAR -->
+<div class="export-bar" id="exportBar" style="display:none;">
+    <div class="export-group">
+        <label class="export-label">📄 PDF:</label>
+        <button class="btn-pdf btn-sm" onclick="exportTableFullPDF()">
+            <i class="fas fa-file-pdf"></i> Full Data
+        </button>
+        <button class="btn-pdf-summary btn-sm" onclick="exportTableSummaryPDF()">
+            <i class="fas fa-star"></i> Summary
+        </button>
+    </div>
+    <div class="export-group">
+        <label class="export-label">📊 CSV:</label>
+        <button class="btn-csv btn-sm" onclick="exportTableFullCSV()">
+            <i class="fas fa-file-csv"></i> Full
+        </button>
+        <button class="btn-csv-summary btn-sm" onclick="exportTableSummaryCSV()">
+            <i class="fas fa-star"></i> Summary
+        </button>
+    </div>
+</div>
+
+<!-- PAGINATION -->
+<div id="paginationBar" class="pagination-bar" style="display:none;">
+    <button class="btn-outline btn-sm" onclick="goToPage(1)">
+        <i class="fas fa-angles-left"></i>
+    </button>
+    <button class="btn-outline btn-sm" onclick="prevPage()">
+        <i class="fas fa-chevron-left"></i> Prev
+    </button>
+    <span id="pageInfo" class="page-info"></span>
+    <button class="btn-outline btn-sm" onclick="nextPage()">
+        Next <i class="fas fa-chevron-right"></i>
+    </button>
+    <button class="btn-outline btn-sm" onclick="goToPage('last')">
+        <i class="fas fa-angles-right"></i>
+    </button>
+</div>
+
+<!-- LOADING -->
+<div id="loadingSpinner" class="loader" style="display:none;">
+    <div class="spinner"></div><p>Loading records…</p>
+</div>
+
+<!-- TABLE OUTPUT -->
+<div class="table-container" id="tableContainer">
+    <div class="empty-state">
+        <i class="fas fa-database"></i>
+        <h3>No Table Selected</h3>
+        <p>Choose a table from the dropdown to browse records</p>
+    </div>
+</div>
+
+{% endblock %}
